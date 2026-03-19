@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Analyser — Australia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0F0D;--sf:#161614;--sf2:#1E1E1B;--sf3:#252520;
+  --bd:#2E2E28;--bd2:#3A3A32;
+  --tx:#E8E4D8;--tx2:#9A9585;--tx3:#5A5750;
+  --gold:#C8A96E;--gold2:#A8894E;
+  --grn:#5A9E72;--red:#C86854;--blu:#5A7EA8;--pur:#9B4DCA;
+  --r:8px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Syne',sans-serif;min-height:100vh;font-size:14px;line-height:1.5}
+ 
+/* ── HERO ── */
+.hero{padding:48px 48px 36px;border-bottom:1px solid var(--bd);display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.hero-ey{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5vw,72px);font-weight:600;line-height:.92;letter-spacing:-2px}
+.hero-h em{font-style:italic;color:var(--gold)}
+.hero-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-top:16px;max-width:400px;line-height:1.9}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{background:var(--sf2);border:1px solid var(--bd2);border-radius:var(--r);padding:12px 18px;font-family:'JetBrains Mono',monospace;font-size:10px}
+.badge .bl{color:var(--tx3);margin-bottom:3px}
+.badge .bv{color:var(--gold);font-size:21px;font-family:'Cormorant Garamond',serif;font-weight:600}
+.badge .bs{color:var(--tx3);font-size:9px;margin-top:2px}
+ 
+/* ── APP BODY ── */
+.app-body{display:grid;grid-template-columns:370px 1fr;min-height:calc(100vh - 160px)}
+ 
+/* ── SIDEBAR ── */
+.sidebar{border-right:1px solid var(--bd);padding:24px 22px;overflow-y:auto;position:sticky;top:0;height:calc(100vh - 160px)}
+.slbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tx3);margin-bottom:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+.slbl:first-child{margin-top:0;padding-top:0;border-top:none}
+.snum{width:16px;height:16px;background:var(--gold);color:var(--bg);border-radius:50%;font-size:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.f input,.f select{width:100%;padding:8px 11px;background:var(--sf2);border:1px solid var(--bd2);border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--tx);outline:none;transition:border-color .2s,background .2s;appearance:none}
+.f input:focus,.f select:focus{border-color:var(--gold2);background:var(--sf3)}
+.fh{font-size:9px;color:var(--tx3);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tgl{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd2);border-radius:5px;overflow:hidden;margin-bottom:10px}
+.tgb{padding:8px;border:none;background:var(--sf2);color:var(--tx3);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.tgb.on{background:var(--gold);color:var(--bg);font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;padding:8px 11px;background:var(--sf2);border:1px solid var(--bd2);border-radius:5px;margin-bottom:10px;cursor:pointer;font-size:10px;color:var(--tx2);font-family:'JetBrains Mono',monospace;transition:border-color .2s}
+.chk:hover{border-color:var(--gold2)}
+.chk input[type=checkbox]{accent-color:var(--gold);width:13px;height:13px}
+.cpi-tbl{background:var(--sf2);border:1px solid var(--bd2);border-radius:5px;overflow:hidden;margin-top:4px}
+.cpi-tbl table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:10px}
+.cpi-tbl th{padding:6px 9px;text-align:left;color:var(--tx3);background:var(--sf3);font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:400}
+.cpi-tbl td{padding:4px 9px;border-top:1px solid var(--bd);color:var(--tx2)}
+.cpi-tbl td:last-child{color:var(--gold);text-align:right}
+.cpi-src{font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;padding:5px 9px;border-top:1px solid var(--bd)}
+.calcbtn{width:100%;padding:12px;background:var(--gold);color:var(--bg);border:none;border-radius:5px;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;cursor:pointer;margin-top:6px;transition:background .2s}
+.calcbtn:hover{background:var(--gold2)}
+ 
+/* ── MAIN ── */
+.main{padding:24px 32px;overflow-y:auto}
+.kstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.kc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px 16px 12px}
+.kc.acc{border-color:var(--gold2);background:var(--sf2)}
+.kl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin-bottom:7px}
+.kv{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;line-height:1}
+.kc.acc .kv{color:var(--gold)}
+.ks{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3);margin-top:4px}
+.pos{color:var(--grn)}.neg{color:var(--red)}.neu{color:var(--blu)}
+ 
+/* ── TABS ── */
+.tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:22px;overflow-x:auto}
+.tab{padding:10px 18px;border:none;background:none;color:var(--tx3);font-family:'Syne',sans-serif;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;white-space:nowrap}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tab:hover:not(.on){color:var(--tx2)}
+.tp{display:none}.tp.on{display:block}
+ 
+/* ── SECTIONS ── */
+.cs{margin-bottom:28px}
+.ct{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.ct::after{content:'';flex:1;height:1px;background:var(--bd)}
+.note{background:var(--sf2);border:1px solid var(--bd2);border-left:3px solid var(--gold2);border-radius:4px;padding:10px 13px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);line-height:1.75;margin-top:10px}
+ 
+/* ── RETURN GRID ── */
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.rc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.rc .rl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.rc .rv{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;line-height:1}
+.rc .rd{font-size:10px;color:var(--tx3);margin-top:7px;font-family:'JetBrains Mono',monospace;line-height:1.6}
+ 
+/* ── TABLES ── */
+.tw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.bt{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px}
+.bt th{text-align:left;padding:8px 13px;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);border-bottom:1px solid var(--bd2);font-weight:400}
+.bt td{padding:9px 13px;border-bottom:1px solid var(--bd);color:var(--tx2)}
+.bt td:last-child{text-align:right}
+.bt tr:last-child td{border-bottom:none}
+.bt tr.tot td{font-weight:700;color:var(--tx);border-top:2px solid var(--bd2);border-bottom:none}
+.cost{color:var(--red)}.income{color:var(--grn)}
+ 
+/* ── BAR ── */
+.bw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.blbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin-bottom:12px}
+.btrk{height:32px;display:flex;border-radius:4px;overflow:hidden;background:var(--sf3)}
+.bseg{display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.8);overflow:hidden;white-space:nowrap;min-width:0;transition:width .4s ease}
+.bleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.li{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3)}
+.ld{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+ 
+/* ── INF CHART ── */
+.ic{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+.ibars{display:flex;align-items:flex-end;gap:4px;height:100px;margin-top:12px}
+.ibc{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ib{width:100%;border-radius:3px 3px 0 0}
+.ibl{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--tx3);text-align:center}
+.ibp{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--tx2);text-align:center}
+ 
+/* ── EQ CHART ── */
+.eqch{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+.eqbars{display:flex;gap:5px;align-items:flex-end;height:110px;margin-top:12px}
+.eqc{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.eqb{width:100%;background:var(--grn);border-radius:3px 3px 0 0;opacity:.8}
+.eql{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--tx3)}
+ 
+/* ── CAPEX ── */
+.cxw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.cxt{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px}
+.cxt th{padding:8px 11px;text-align:left;color:var(--tx3);background:var(--sf2);font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:400}
+.cxt td{padding:6px 7px;border-top:1px solid var(--bd)}
+.cxt input,.cxt select{width:100%;padding:5px 8px;background:var(--sf3);border:1px solid var(--bd);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx);outline:none;transition:border-color .2s}
+.cxt input:focus,.cxt select:focus{border-color:var(--gold2)}
+.cxft{padding:10px 11px;border-top:2px solid var(--bd2);display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3)}
+.cxtot{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--red);font-weight:600}
+.btnsm{padding:6px 13px;border-radius:4px;border:1px solid var(--bd2);background:var(--sf2);color:var(--tx2);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btnsm:hover{border-color:var(--gold2);color:var(--gold)}
+.btndel{padding:3px 7px;border:none;background:none;color:var(--tx3);cursor:pointer;font-size:14px;transition:color .2s}
+.btndel:hover{color:var(--red)}
+ 
+/* ── FY TABLE ── */
+.fyw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.fyt{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px}
+.fyt th{padding:8px 11px;text-align:left;color:var(--tx3);background:var(--sf2);font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:400}
+.fyt td{padding:7px 11px;border-top:1px solid var(--bd);color:var(--tx2)}
+.fyt td:last-child{text-align:right}
+.fyt input{width:130px;padding:5px 8px;background:var(--sf3);border:1px solid var(--bd);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx);outline:none;text-align:right;transition:border-color .2s}
+.fyt input:focus{border-color:var(--gold2)}
+.fyt .ftot td{font-weight:700;color:var(--tx);border-top:2px solid var(--bd2)}
+ 
+/* ── RENTAL ── */
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+ 
+/* ══════════════════════════════════════
+   FUTURE ANALYSIS TAB
+══════════════════════════════════════ */
+ 
+/* sub-tab row inside future analysis */
+.subtabs{display:flex;gap:0;border:1px solid var(--bd2);border-radius:6px;overflow:hidden;margin-bottom:20px;width:fit-content}
+.stab{padding:8px 18px;border:none;background:var(--sf2);color:var(--tx3);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-right:1px solid var(--bd2)}
+.stab:last-child{border-right:none}
+.stab.on{background:var(--gold);color:var(--bg);font-weight:700}
+.subpane{display:none}.subpane.on{display:block}
+ 
+/* Scenario pills */
+.spills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.sp{padding:6px 13px;border-radius:20px;border:1px solid var(--bd2);background:var(--sf2);color:var(--tx3);font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.sp.bull{color:var(--grn)}.sp.bull.on{background:rgba(90,158,114,.15);border-color:var(--grn)}
+.sp.base{color:var(--gold)}.sp.base.on{background:rgba(200,169,110,.15);border-color:var(--gold)}
+.sp.bear{color:var(--red)}.sp.bear.on{background:rgba(200,104,84,.15);border-color:var(--red)}
+.sp.stress{color:var(--pur)}.sp.stress.on{background:rgba(155,77,202,.15);border-color:var(--pur)}
+.sp.custom{color:var(--blu)}.sp.custom.on{background:rgba(90,126,168,.15);border-color:var(--blu)}
+ 
+/* Horizon toggle */
+.hztgl{display:flex;border:1px solid var(--bd2);border-radius:5px;overflow:hidden;width:fit-content;margin-bottom:18px}
+.hzb{padding:7px 14px;border:none;background:var(--sf2);color:var(--tx3);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-right:1px solid var(--bd2)}
+.hzb:last-child{border-right:none}
+.hzb.on{background:var(--gold);color:var(--bg);font-weight:700}
+ 
+/* Sliders */
+.slgrp{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.slgtitle{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;margin-bottom:14px;color:var(--tx)}
+.slrow{margin-bottom:14px}.slrow:last-child{margin-bottom:0}
+.slhd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.slname{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3)}
+.slval{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;line-height:1;color:var(--gold)}
+.sltrk{position:relative;height:5px;background:var(--sf3);border-radius:3px;margin-bottom:4px}
+.sltrk input[type=range]{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;top:0;left:0;z-index:2}
+.slfill{position:absolute;height:100%;border-radius:3px;top:0;left:0;pointer-events:none;transition:width .1s}
+.slthumb{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid var(--bg);top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1;transition:left .1s}
+.sltks{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--tx3)}
+ 
+/* Property type reference data */
+.refgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.refcard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .2s}
+.refcard:hover,.refcard.on{border-color:var(--gold2);background:var(--sf2)}
+.refcard .rtitle{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;margin-bottom:6px}
+.refcard .rstat{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-bottom:2px}
+.refcard .rval{color:var(--gold);font-weight:500}
+ 
+/* SVG chart */
+.svgwrap{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:12px}
+.svgwrap svg{width:100%;display:block;overflow:visible}
+.axlbl{font-family:'JetBrains Mono',monospace;font-size:8px;fill:var(--tx3)}
+.gridl{stroke:var(--bd);stroke-width:1}
+ 
+/* FC outcome strip */
+.fcstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.fck{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px}
+.fck.acc{border-color:var(--gold2)}
+.fkl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.fkv{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1}
+.fks{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--tx3);margin-top:3px}
+ 
+/* Scenario comparison table */
+.sctw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.sct{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:10px}
+.sct th{padding:9px 12px;text-align:right;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);background:var(--sf2);font-weight:400}
+.sct th:first-child{text-align:left}
+.sct td{padding:9px 12px;border-top:1px solid var(--bd);color:var(--tx2);text-align:right}
+.sct td:first-child{text-align:left}
+.sct tr.hi td{background:rgba(200,169,110,.06);color:var(--tx)}
+.bull-c{color:var(--grn)}.base-c{color:var(--gold)}.bear-c{color:var(--red)}.stress-c{color:var(--pur)}
+ 
+/* Amortisation table */
+.amtw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:12px;max-height:480px;overflow-y:auto}
+.amt{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:10px}
+.amt thead th{position:sticky;top:0;padding:9px 11px;text-align:right;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);background:var(--sf2);font-weight:400;z-index:1}
+.amt thead th:first-child{text-align:left}
+.amt td{padding:7px 11px;border-top:1px solid var(--bd);color:var(--tx2);text-align:right}
+.amt td:first-child{text-align:left;color:var(--tx)}
+.amt tr.yr5 td{background:rgba(200,169,110,.04)}
+.amt tr.yr10 td{background:rgba(90,158,114,.04)}
+ 
+/* NPV inputs */
+.npvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.npvcard{background:var(--sf2);border:1px solid var(--bd2);border-radius:var(--r);padding:14px;text-align:center}
+.npvcard .nvl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
+.npvcard .nvv{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1}
+.npvcard .nvs{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3);margin-top:4px}
+ 
+/* Cash flow waterfall */
+.cfwrap{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.cfbars{display:flex;gap:3px;align-items:center;height:140px;position:relative}
+.cfc{flex:1;display:flex;flex-direction:column;align-items:center}
+.cfl{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--tx3);margin-top:2px;text-align:center}
+ 
+/* RESPONSIVE */
+@media(max-width:1150px){.app-body{grid-template-columns:310px 1fr}.kstrip{grid-template-columns:repeat(2,1fr)}.rg{grid-template-columns:repeat(2,1fr)}.fcstrip{grid-template-columns:repeat(3,1fr)}.refgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.app-body{grid-template-columns:1fr}.sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--bd)}.hero{padding:24px 16px 20px}.main{padding:18px 14px}.sidebar{padding:18px 14px}.kstrip{grid-template-columns:repeat(2,1fr)}.rg{grid-template-columns:1fr}.r3{grid-template-columns:1fr 1fr}.fcstrip{grid-template-columns:repeat(2,1fr)}.refgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+ 
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-ey">Australian Property · Victoria · ABS Data</div>
+    <div class="hero-h">Property<br><em>Analyser</em></div>
+    <div class="hero-sub">True cost of ownership, honest returns, future scenario analysis,<br>amortisation schedule & NPV. Desktop optimised.</div>
+  </div>
+  <div class="badges">
+    <div class="badge"><div class="bl">AUS CPI — Jan 2026</div><div class="bv">3.8%</div><div class="bs">ABS Monthly Series</div></div>
+    <div class="badge"><div class="bl">RBA Cash Rate</div><div class="bv">4.10%</div><div class="bs">Mar 2025</div></div>
+    <div class="badge"><div class="bl">Melb Median House</div><div class="bv">~$915k</div><div class="bs">CoreLogic Q4 2024</div></div>
+  </div>
+</div>
+ 
+<div class="app-body">
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="slbl"><span class="snum">1</span>Property</div>
+  <div class="f"><label>Purchase Price (AUD)</label><input type="number" id="purchasePrice" value="850000" step="1000"></div>
+  <div class="f"><label>Purchase Date</label><input type="date" id="purchaseDate" value="2019-06-15"></div>
+  <div class="f"><label>Property Use</label>
+    <div class="tgl">
+      <button class="tgb on" onclick="setPropUse('investment',this)">Investment</button>
+      <button class="tgb" onclick="setPropUse('ppor',this)">Owner-Occupied</button>
+    </div>
+  </div>
+  <label class="chk"><input type="checkbox" id="fhbCheck"> First Home Buyer (VIC concessions)</label>
+ 
+  <div class="slbl"><span class="snum">2</span>Mortgage</div>
+  <div class="fr">
+    <div class="f"><label>Loan Amount</label><input type="number" id="loanAmount" value="680000" step="1000"></div>
+    <div class="f"><label>Term (yrs)</label><input type="number" id="loanTerm" value="30" min="1" max="30"></div>
+  </div>
+  <div class="f"><label>Interest Rate (%)</label><input type="number" id="interestRate" value="5.90" step="0.01"><div class="fh">Override by FY on Interest tab →</div></div>
+ 
+  <div class="slbl"><span class="snum">3</span>Current State</div>
+  <div class="f"><label>Current Market Value</label><input type="number" id="currentValue" value="1100000" step="1000"></div>
+  <div class="f"><label>Remaining Loan Balance</label><input type="number" id="remainingLoan" value="610000" step="1000"></div>
+ 
+  <div class="slbl"><span class="snum">4</span>Rental Income</div>
+  <div class="fr">
+    <div class="f"><label>Weekly Rent</label><input type="number" id="weeklyRent" value="550" step="10"></div>
+    <div class="f"><label>Vacancy %</label><input type="number" id="vacancyRate" value="4" step="0.5"></div>
+  </div>
+  <div class="fr">
+    <div class="f"><label>Mgmt Fee %</label><input type="number" id="mgmtFee" value="7.5" step="0.5"></div>
+    <div class="f"><label>Rates p.a.</label><input type="number" id="councilRates" value="2800" step="100"></div>
+  </div>
+ 
+  <button class="calcbtn" onclick="doCalc()">Calculate Analysis</button>
+ 
+  <div class="slbl" style="margin-top:18px"><span class="snum">i</span>ABS CPI Data</div>
+  <div class="cpi-tbl">
+    <table><thead><tr><th>Year</th><th>CPI %</th></tr></thead><tbody>
+      <tr><td>2019</td><td>1.61%</td></tr><tr><td>2020</td><td>0.85%</td></tr>
+      <tr><td>2021</td><td>2.86%</td></tr><tr><td>2022</td><td>6.59%</td></tr>
+      <tr><td>2023</td><td>5.60%</td></tr><tr><td>2024</td><td>3.80%</td></tr>
+      <tr><td>2025</td><td>2.10%</td></tr><tr><td>2026</td><td>3.80%</td></tr>
+    </tbody></table>
+    <div class="cpi-src">ABS / RBA · Updated Mar 2026</div>
+  </div>
+</aside>
+ 
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<main class="main">
+  <!-- KPI strip -->
+  <div class="kstrip">
+    <div class="kc acc"><div class="kl">Net Equity</div><div class="kv" id="k-equity">—</div><div class="ks">Value minus loan</div></div>
+    <div class="kc"><div class="kl">Real Gain / (Loss)</div><div class="kv" id="k-gain">—</div><div class="ks">After all costs</div></div>
+    <div class="kc"><div class="kl">Total Cost of Ownership</div><div class="kv" id="k-tco">—</div><div class="ks">Everything spent</div></div>
+    <div class="kc"><div class="kl">Gross Rental Yield</div><div class="kv" id="k-yield">—</div><div class="ks">On current value</div></div>
+  </div>
+ 
+  <!-- Main tabs -->
+  <div class="tabs">
+    <button class="tab on" onclick="showTab('overview',this)">Overview</button>
+    <button class="tab" onclick="showTab('returns',this)">Returns</button>
+    <button class="tab" onclick="showTab('interest',this)">Interest by FY</button>
+    <button class="tab" onclick="showTab('capex',this)">Capital Works</button>
+    <button class="tab" onclick="showTab('rental',this)">Rental</button>
+    <button class="tab" onclick="showTab('future',this)">⬡ Future Analysis</button>
+  </div>
+ 
+  <!-- ── OVERVIEW ── -->
+  <div class="tp on" id="tab-overview">
+    <div class="cs">
+      <div class="ct">Cost Composition</div>
+      <div class="bw"><div class="blbl">Proportional breakdown of total spend</div><div class="btrk" id="barTrack"></div><div class="bleg" id="barLeg"></div></div>
+      <div class="tw"><table class="bt" id="bkTable"><thead><tr><th>Component</th><th>Notes</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+      <div class="note" id="stampNote"></div>
+    </div>
+    <div class="cs">
+      <div class="ct">Inflation Impact — ABS CPI Year-by-Year</div>
+      <div class="ic"><div class="blbl">Annual CPI rate since purchase — red = above RBA 2–3% target band</div><div class="ibars" id="infBars"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <div class="kc"><div class="kl">Purchase Price in Today's $</div><div class="kv" id="inf-adj">—</div><div class="ks">Real ABS CPI compounded</div></div>
+        <div class="kc"><div class="kl">Cumulative Inflation</div><div class="kv" id="inf-cum">—</div><div class="ks">Purchasing power erosion</div></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ── RETURNS ── -->
+  <div class="tp" id="tab-returns">
+    <div class="cs">
+      <div class="ct">Return Metrics — All Explained</div>
+      <div class="rg" id="retGrid"></div>
+      <div class="note"><strong style="color:var(--gold)">Why calculators often show inflated returns:</strong> Leveraged cash-on-cash return — equity growth vs. deposit — looks spectacular because mortgage leverage amplifies gains. It's a real metric but meaningless without the label. All six views shown above with explanations so you can choose the right framing.</div>
+    </div>
+    <div class="cs">
+      <div class="ct">Equity Growth (Estimated)</div>
+      <div class="eqch"><div class="blbl">Equity per year — loan paydown + linear capital growth assumption</div><div class="eqbars" id="eqBars"></div></div>
+    </div>
+  </div>
+ 
+  <!-- ── INTEREST BY FY ── -->
+  <div class="tp" id="tab-interest">
+    <div class="cs">
+      <div class="ct">Interest — Financial Year Override</div>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-bottom:14px;line-height:1.85">Enter actual interest from ATO pre-fill, lender annual statement, or online banking. Leave blank to use the estimated figure.</p>
+      <div class="fyw"><table class="fyt">
+        <thead><tr><th>Financial Year</th><th>Estimated</th><th>Your Actual</th></tr></thead>
+        <tbody id="fyBody"></tbody>
+        <tfoot><tr class="ftot"><td colspan="2">Total Interest</td><td id="fyTot">—</td></tr></tfoot>
+      </table></div>
+      <div class="note">Interest is your largest cost after the purchase price. Find figures on your ATO pre-fill data or annual mortgage statement.</div>
+    </div>
+  </div>
+ 
+  <!-- ── CAPITAL WORKS ── -->
+  <div class="tp" id="tab-capex">
+    <div class="cs">
+      <div class="ct">Capital Expenditure Log</div>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-bottom:12px;line-height:1.85">All entries add to your cost basis. Improvements (not repairs) also add to your CGT cost base.</p>
+      <div class="cxw"><table class="cxt">
+        <thead><tr><th>Description</th><th>Date</th><th>Cost (AUD)</th><th>Category</th><th></th></tr></thead>
+        <tbody id="cxBody">
+          <tr>
+            <td><input type="text" value="Roof / Lead Flashing Repair"></td>
+            <td><input type="date" value="2024-09-01" style="width:120px"></td>
+            <td><input type="number" value="4500" min="0" style="width:95px" oninput="updateCx()"></td>
+            <td><select><option>Maintenance</option><option selected>Emergency</option><option>Improvement</option><option>Compliance</option></select></td>
+            <td><button class="btndel" onclick="delCx(this)">×</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cxft"><button class="btnsm" onclick="addCx()">+ Add Item</button><div>Total CapEx: <span class="cxtot" id="cxTot">$0</span></div></div>
+      </div>
+      <div class="note"><strong style="color:var(--gold)">CGT Note:</strong> Capital improvements increase your cost base, reducing CGT on sale. Repairs (like-for-like flashing replacement) are generally deductible as rental expenses in the year incurred — not capitalised. Confirm with your accountant.</div>
+    </div>
+  </div>
+ 
+  <!-- ── RENTAL ── -->
+  <div class="tp" id="tab-rental">
+    <div class="cs">
+      <div class="ct">Rental Analysis</div>
+      <div class="r3">
+        <div class="kc"><div class="kl">Gross Annual Rent</div><div class="kv" id="r-gross">—</div></div>
+        <div class="kc"><div class="kl">Net Annual (after fees)</div><div class="kv income" id="r-net">—</div></div>
+        <div class="kc acc"><div class="kl">Total Received Since Purchase</div><div class="kv" id="r-total">—</div><div class="ks">Net of vacancy + mgmt</div></div>
+      </div>
+      <div class="tw"><table class="bt" id="rTable"><thead><tr><th>Item</th><th>Calculation</th><th>Annual</th></tr></thead><tbody></tbody></table></div>
+      <div class="note">Net rent minus annual interest = your cash flow. Negative = negatively geared (may provide tax deduction).</div>
+    </div>
+  </div>
+ 
+  <!-- ══════════════════════════════════════════════════
+       FUTURE ANALYSIS TAB
+  ══════════════════════════════════════════════════ -->
+  <div class="tp" id="tab-future">
+ 
+    <!-- Sub-tabs -->
+    <div class="subtabs">
+      <button class="stab on" onclick="showSub('scenarios',this)">Scenarios</button>
+      <button class="stab" onclick="showSub('amortisation',this)">Amortisation</button>
+      <button class="stab" onclick="showSub('npv',this)">NPV / DCF</button>
+    </div>
+ 
+    <!-- ── SCENARIOS sub-pane ── -->
+    <div class="subpane on" id="sub-scenarios">
+ 
+      <div class="cs">
+        <div class="ct">Property Type Reference — Historical Growth</div>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-bottom:12px;line-height:1.85">Select a reference benchmark to auto-populate the growth assumption. Based on CoreLogic / REIA historical 10-yr average data.</p>
+        <div class="refgrid" id="refGrid"></div>
+      </div>
+ 
+      <div class="cs">
+        <div class="ct">Scenario Presets</div>
+        <div class="spills">
+          <button class="sp bull on" onclick="loadSc('bull',this)">🟢 Bull Market</button>
+          <button class="sp base" onclick="loadSc('base',this)">🟡 Base Case</button>
+          <button class="sp bear" onclick="loadSc('bear',this)">🔴 Bear Market</button>
+          <button class="sp stress" onclick="loadSc('stress',this)">🟣 Stress Test</button>
+          <button class="sp custom" onclick="loadSc('custom',this)">⚙ Custom</button>
+        </div>
+        <div class="hztgl">
+          <button class="hzb" onclick="setHz(5,this)">5 yr</button>
+          <button class="hzb on" onclick="setHz(10,this)">10 yr</button>
+          <button class="hzb" onclick="setHz(15,this)">15 yr</button>
+          <button class="hzb" onclick="setHz(20,this)">20 yr</button>
+          <button class="hzb" onclick="setHz(30,this)">30 yr</button>
+        </div>
+      </div>
+ 
+      <!-- Sliders in 2-col grid -->
+      <div class="cs">
+        <div class="ct">Assumptions — <span id="sc-name" style="color:var(--gold)">Bull Market</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="slgrp">
+            <div class="slgtitle">📈 Growth &amp; Income</div>
+            <div class="slrow">
+              <div class="slhd"><span class="slname">Annual Property Growth</span><span class="slval" id="sv-growth">+9.0%</span></div>
+              <div class="sltrk"><div class="slfill" id="sf-growth"></div><div class="slthumb" id="st-growth"></div><input type="range" id="sl-growth" min="-5" max="15" step="0.5" value="9" oninput="slChange('growth',this.value)"></div>
+              <div class="sltks"><span>−5%</span><span>0%</span><span>5%</span><span>10%</span><span>15%</span></div>
+            </div>
+            <div class="slrow">
+              <div class="slhd"><span class="slname">Annual Rent Growth</span><span class="slval" id="sv-rentg">+5.0%</span></div>
+              <div class="sltrk"><div class="slfill" id="sf-rentg"></div><div class="slthumb" id="st-rentg"></div><input type="range" id="sl-rentg" min="-5" max="15" step="0.5" value="5" oninput="slChange('rentg',this.value)"></div>
+              <div class="sltks"><span>−5%</span><span>0%</span><span>5%</span><span>10%</span><span>15%</span></div>
+            </div>
+            <div class="slrow">
+              <div class="slhd"><span class="slname">Inflation (CPI)</span><span class="slval" id="sv-inf">2.5%</span></div>
+              <div class="sltrk"><div class="slfill" id="sf-inf"></div><div class="slthumb" id="st-inf"></div><input type="range" id="sl-inf" min="0" max="12" step="0.5" value="2.5" oninput="slChange('inf',this.value)"></div>
+              <div class="sltks"><span>0%</span><span>3%</span><span>6%</span><span>9%</span><span>12%</span></div>
+            </div>
+          </div>
+          <div class="slgrp">
+            <div class="slgtitle">🏦 Finance &amp; Costs</div>
+            <div class="slrow">
+              <div class="slhd"><span class="slname">Future Interest Rate</span><span class="slval" id="sv-rate">4.5%</span></div>
+              <div class="sltrk"><div class="slfill" id="sf-rate"></div><div class="slthumb" id="st-rate"></div><input type="range" id="sl-rate" min="1" max="15" step="0.25" value="4.5" oninput="slChange('rate',this.value)"></div>
+              <div class="sltks"><span>1%</span><span>4%</span><span>7%</span><span>10%</span><span>15%</span></div>
+            </div>
+            <div class="slrow">
+              <div class="slhd"><span class="slname">Maintenance (% of value)</span><span class="slval" id="sv-maint">0.3%</span></div>
+              <div class="sltrk"><div class="slfill" id="sf-maint"></div><div class="slthumb" id="st-maint"></div><input type="range" id="sl-maint" min="0" max="3" step="0.1" value="0.3" oninput="slChange('maint',this.value)"></div>
+              <div class="sltks"><span>0%</span><span>0.75%</span><span>1.5%</span><span>2.25%</span><span>3%</span></div>
+            </div>
+            <div class="slrow">
+              <div class="slhd"><span class="slname">Future Vacancy Rate</span><span class="slval" id="sv-vac">2.0%</span></div>
+              <div class="sltrk"><div class="slfill" id="sf-vac"></div><div class="slthumb" id="st-vac"></div><input type="range" id="sl-vac" min="0" max="20" step="0.5" value="2" oninput="slChange('vac',this.value)"></div>
+              <div class="sltks"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div>
+            </div>
+          </div>
+          <div class="slgrp" style="grid-column:1/-1">
+            <div class="slgtitle">🏷 Sale &amp; Tax</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+              <div class="slrow">
+                <div class="slhd"><span class="slname">Agent Commission</span><span class="slval" id="sv-comm">2.0%</span></div>
+                <div class="sltrk"><div class="slfill" id="sf-comm"></div><div class="slthumb" id="st-comm"></div><input type="range" id="sl-comm" min="1" max="4" step="0.1" value="2" oninput="slChange('comm',this.value)"></div>
+                <div class="sltks"><span>1%</span><span>2%</span><span>3%</span><span>4%</span></div>
+              </div>
+              <div class="slrow">
+                <div class="slhd"><span class="slname">CGT Discount</span><span class="slval" id="sv-cgt">50%</span></div>
+                <div class="sltrk"><div class="slfill" id="sf-cgt"></div><div class="slthumb" id="st-cgt"></div><input type="range" id="sl-cgt" min="0" max="50" step="50" value="50" oninput="slChange('cgt',this.value)"></div>
+                <div class="sltks"><span>0% (PPOR)</span><span>50% (inv. &gt;1yr)</span></div>
+              </div>
+              <div class="slrow">
+                <div class="slhd"><span class="slname">Marginal Tax Rate</span><span class="slval" id="sv-tax">37%</span></div>
+                <div class="sltrk"><div class="slfill" id="sf-tax"></div><div class="slthumb" id="st-tax"></div><input type="range" id="sl-tax" min="0" max="47" step="1" value="37" oninput="slChange('tax',this.value)"></div>
+                <div class="sltks"><span>0%</span><span>19%</span><span>32.5%</span><span>37%</span><span>45%+2%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Projected outcomes strip -->
+      <div class="cs">
+        <div class="ct">Projected Outcomes at End of Horizon</div>
+        <div class="fcstrip">
+          <div class="fck acc"><div class="fkl">Projected Value</div><div class="fkv" id="fc-val">—</div><div class="fks" id="fc-val-s"></div></div>
+          <div class="fck"><div class="fkl">Projected Equity</div><div class="fkv" id="fc-eq">—</div><div class="fks" id="fc-eq-s"></div></div>
+          <div class="fck"><div class="fkl">Total Net Rent</div><div class="fkv" id="fc-rent">—</div><div class="fks" id="fc-rent-s"></div></div>
+          <div class="fck"><div class="fkl">Net Gain (after CGT)</div><div class="fkv" id="fc-gain">—</div><div class="fks">After sale, costs &amp; CGT</div></div>
+          <div class="fck"><div class="fkl">Real CAGR</div><div class="fkv" id="fc-cagr">—</div><div class="fks">On current equity invested</div></div>
+        </div>
+      </div>
+ 
+      <!-- Value chart -->
+      <div class="cs">
+        <div class="ct">Projected Value vs Cost — All Scenarios</div>
+        <div class="svgwrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3)">Shaded band = bear-to-bull range · Dashed = cumulative costs</div>
+            <div id="chartLegend" style="display:flex;gap:14px;flex-wrap:wrap"></div>
+          </div>
+          <svg id="valChart" viewBox="0 0 820 240" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+ 
+      <!-- Cash flow -->
+      <div class="cs">
+        <div class="ct">Annual Cash Flow — Rent minus Interest minus Costs</div>
+        <div class="cfwrap">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3);margin-bottom:8px">Above zero = surplus cash. Below zero = annual top-up required (negative gearing).</div>
+          <div class="cfbars" id="cfBars"></div>
+        </div>
+      </div>
+ 
+      <!-- Scenario comparison table -->
+      <div class="cs">
+        <div class="ct">Scenario Comparison Table</div>
+        <div class="sctw"><table class="sct">
+          <thead><tr><th>Scenario</th><th>Growth</th><th>Rate</th><th>CPI</th><th>Proj. Value</th><th>Equity</th><th>Total Rent</th><th>Net Gain</th><th>CAGR</th></tr></thead>
+          <tbody id="scTbody"></tbody>
+        </table></div>
+        <div class="note">All projections assume constant annual rates. Real markets are cyclical. CGT estimated at your marginal rate applied to discounted gain. Confirm with a registered tax agent.</div>
+      </div>
+    </div><!-- /sub-scenarios -->
+ 
+    <!-- ── AMORTISATION sub-pane ── -->
+    <div class="subpane" id="sub-amortisation">
+      <div class="cs">
+        <div class="ct">Amortisation Schedule</div>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-bottom:12px;line-height:1.85">Full month-by-month schedule from loan start. Shaded rows = 5-year and 10-year milestones.</p>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+          <div class="kc"><div class="kl">Monthly Payment</div><div class="kv" id="am-monthly">—</div></div>
+          <div class="kc"><div class="kl">Total Interest (lifetime)</div><div class="kv" id="am-totint">—</div></div>
+          <div class="kc"><div class="kl">Total Repaid</div><div class="kv" id="am-totpay">—</div></div>
+          <div class="kc acc"><div class="kl">Interest / Principal Ratio</div><div class="kv" id="am-ratio">—</div></div>
+        </div>
+        <div class="amtw">
+          <table class="amt">
+            <thead><tr><th>Month</th><th>Date</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Cumulative Interest</th><th>Balance</th></tr></thead>
+            <tbody id="amBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- ── NPV / DCF sub-pane ── -->
+    <div class="subpane" id="sub-npv">
+      <div class="cs">
+        <div class="ct">Net Present Value &amp; Discounted Cash Flow</div>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-bottom:14px;line-height:1.85">NPV discounts all future cash flows (rent, sale proceeds, costs) back to today's dollars using your chosen discount rate. A positive NPV means the property is worth more than it costs in present value terms.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px">
+          <div class="f"><label>Discount Rate (%) — your opportunity cost</label><input type="number" id="npvRate" value="7" step="0.5" oninput="runNpv()"><div class="fh">Typical: 7–10% (ASX long-run avg ~9.5%)</div></div>
+          <div class="f"><label>Inflation Assumption (%)</label><input type="number" id="npvInf" value="3" step="0.5" oninput="runNpv()"></div>
+          <div class="f"><label>Horizon (years)</label><input type="number" id="npvHz" value="10" min="1" max="30" step="1" oninput="runNpv()"></div>
+        </div>
+        <div class="npvgrid">
+          <div class="npvcard"><div class="nvl">NPV of all Cash Flows</div><div class="nvv" id="npv-val">—</div><div class="nvs">Discounted at your rate</div></div>
+          <div class="npvcard"><div class="nvl">NPV of Rental Income</div><div class="nvv" id="npv-rent">—</div><div class="nvs">Net rent, PV terms</div></div>
+          <div class="npvcard"><div class="nvl">PV of Sale Proceeds</div><div class="nvv" id="npv-sale">—</div><div class="nvs">End-of-horizon value</div></div>
+          <div class="npvcard"><div class="nvl">PV of Total Costs</div><div class="nvv" id="npv-costs">—</div><div class="nvs">Interest + maintenance etc.</div></div>
+          <div class="npvcard"><div class="nvl">Real Return (inflation-adj.)</div><div class="nvv" id="npv-real">—</div><div class="nvs">CAGR minus inflation</div></div>
+          <div class="npvcard"><div class="nvl">IRR (approx.)</div><div class="nvv" id="npv-irr">—</div><div class="nvs">Internal rate of return</div></div>
+        </div>
+        <!-- DCF table -->
+        <div class="ct">Discounted Cash Flow Table</div>
+        <div class="amtw" style="max-height:360px">
+          <table class="amt">
+            <thead><tr><th>Year</th><th>Gross Rent</th><th>Net Rent</th><th>Interest</th><th>Maint.</th><th>Net CF</th><th>PV Factor</th><th>PV of CF</th><th>Property Value</th></tr></thead>
+            <tbody id="dcfBody"></tbody>
+            <tfoot><tr style="font-weight:700;background:var(--sf2)"><td>Total</td><td></td><td id="dcf-totr"></td><td id="dcf-toti"></td><td id="dcf-totm"></td><td id="dcf-totcf"></td><td></td><td id="dcf-totpv"></td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="note"><strong style="color:var(--gold)">How to read NPV:</strong> If NPV &gt; 0, the property generates more value than the discount rate implies — it's a good investment relative to your opportunity cost. If NPV &lt; 0, you'd have been better off in an asset matching your discount rate (e.g. index fund). The IRR is the rate at which NPV = 0 — compare this to your discount rate directly.</div>
+      </div>
+    </div>
+ 
+  </div><!-- /tab-future -->
+ 
+</main>
+</div><!-- /app-body -->
+ 
+<script>
+'use strict';
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let propUse = 'investment';
+let fyData = [];
+let fcHz = 10;
+let currentSc = 'bull';
+ 
+const ABS_CPI = {2019:1.61,2020:0.85,2021:2.86,2022:6.59,2023:5.60,2024:3.80,2025:2.10,2026:3.80};
+ 
+/* ─ Property reference benchmarks (CoreLogic / REIA 10-yr avg) ─ */
+const REF_DATA = [
+  {name:'Melb House',   state:'VIC', type:'House',   growth:6.2, desc:'10-yr avg incl. correction'},
+  {name:'Melb Unit',    state:'VIC', type:'Unit',    growth:3.1, desc:'Underperformed detached'},
+  {name:'Syd House',    state:'NSW', type:'House',   growth:7.8, desc:'Strong long-run growth'},
+  {name:'Syd Unit',     state:'NSW', type:'Unit',    growth:4.2, desc:'Improving w/ affordability'},
+  {name:'Bris House',   state:'QLD', type:'House',   growth:8.5, desc:'Best performer 2020–24'},
+  {name:'Bris Unit',    state:'QLD', type:'Unit',    growth:5.9, desc:'Strong rental demand'},
+  {name:'Perth House',  state:'WA',  type:'House',   growth:7.1, desc:'Resource-driven cycles'},
+  {name:'Adelaide Hse', state:'SA',  type:'House',   growth:7.4, desc:'Consistent low-vol growth'},
+  {name:'Rosanna VIC',  state:'VIC', type:'House',   growth:6.8, desc:'Inner-ring Melb premium'},
+];
+ 
+/* ─ Scenario definitions ─ */
+const SCENARIOS = {
+  bull:   {growth:9,    rentg:5,   inf:2.5, rate:4.5,  maint:0.3, vac:2,  comm:2,   cgt:50, tax:37, label:'Bull Market',  cls:'bull-c'},
+  base:   {growth:5,    rentg:3,   inf:3.0, rate:5.9,  maint:0.5, vac:4,  comm:2,   cgt:50, tax:37, label:'Base Case',    cls:'base-c'},
+  bear:   {growth:1.5,  rentg:1,   inf:4.5, rate:7.5,  maint:0.8, vac:7,  comm:2.5, cgt:50, tax:37, label:'Bear Market',  cls:'bear-c'},
+  stress: {growth:-2,   rentg:-1,  inf:7,   rate:10,   maint:1.5, vac:12, comm:2.5, cgt:0,  tax:45, label:'Stress Test',  cls:'stress-c'},
+  custom: {growth:5,    rentg:3,   inf:3.0, rate:5.9,  maint:0.5, vac:4,  comm:2,   cgt:50, tax:37, label:'Custom',       cls:'neu'},
+};
+ 
+/* ─ Slider configs: [min, max, colorFn, fmt] ─ */
+const SL = {
+  growth: {min:-5,  max:15,  c:v=>v>=0?'var(--grn)':'var(--red)',  f:v=>(v>=0?'+':'')+v.toFixed(1)+'%'},
+  rentg:  {min:-5,  max:15,  c:v=>v>=0?'var(--grn)':'var(--red)',  f:v=>(v>=0?'+':'')+v.toFixed(1)+'%'},
+  inf:    {min:0,   max:12,  c:v=>v>5?'var(--red)':v>3?'var(--gold)':'var(--grn)', f:v=>v.toFixed(1)+'%'},
+  rate:   {min:1,   max:15,  c:v=>v>8?'var(--red)':v>6?'var(--gold)':'var(--blu)', f:v=>v.toFixed(2)+'%'},
+  maint:  {min:0,   max:3,   c:_=>'var(--red)',  f:v=>v.toFixed(1)+'%'},
+  vac:    {min:0,   max:20,  c:_=>'var(--red)',  f:v=>v.toFixed(1)+'%'},
+  comm:   {min:1,   max:4,   c:_=>'var(--red)',  f:v=>v.toFixed(1)+'%'},
+  cgt:    {min:0,   max:50,  c:v=>v>0?'var(--blu)':'var(--tx3)', f:v=>v.toFixed(0)+'%'},
+  tax:    {min:0,   max:47,  c:_=>'var(--tx2)',  f:v=>v.toFixed(0)+'%'},
+};
+ 
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+function fmt(n){
+  if(n===null||n===undefined||isNaN(n))return'—';
+  const a=Math.abs(n);
+  let s;
+  if(a>=1e6) s='$'+(a/1e6).toFixed(2)+'M';
+  else s='$'+Math.round(a).toLocaleString('en-AU');
+  return n<0?'−'+s:s;
+}
+function fmtR(n,d=1){return(n>=0?'+':'−')+Math.abs(n).toFixed(d)+'%'}
+function fmtU(n,d=1){return Math.abs(n).toFixed(d)+'%'}
+function fmtM(n){return fmt(n)} // monthly
+function g(id){return document.getElementById(id)}
+function gv(id){return parseFloat(g(id).value)||0}
+ 
+/* ═══════════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════════ */
+function showTab(n,btn){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  g('tab-'+n).classList.add('on');
+  btn.classList.add('on');
+}
+function showSub(n,btn){
+  document.querySelectorAll('.subpane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
+  g('sub-'+n).classList.add('on');
+  btn.classList.add('on');
+  if(n==='amortisation') buildAmortTable();
+  if(n==='npv') runNpv();
+}
+function setPropUse(v,btn){
+  propUse=v;
+  document.querySelectorAll('.tgb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+ 
+/* ═══════════════════════════════════════════
+   STAMP DUTY (Victoria)
+═══════════════════════════════════════════ */
+function fullVicDuty(p){
+  const b=[{u:25000,base:0,r:.014},{u:130000,base:350,r:.024},{u:960000,base:2870,r:.06},{u:2000000,base:65070,r:.055},{u:Infinity,base:137870,r:.065}];
+  let d=0,prev=0;
+  for(const x of b){if(p<=prev)break;const t=Math.min(p,x.u)-prev;d=x.base+t*x.r;if(p<=x.u)break;prev=x.u;}
+  return d;
+}
+function calcDuty(p,fhb){
+  if(propUse==='ppor'&&fhb){
+    if(p<=600000)return 0;
+    if(p<=750000)return fullVicDuty(p)*((p-600000)/150000);
+  }
+  return fullVicDuty(p);
+}
+ 
+/* ═══════════════════════════════════════════
+   INFLATION (ABS CPI)
+═══════════════════════════════════════════ */
+function inflAdj(price,fromDate){
+  const fy=fromDate.getFullYear(),ty=new Date().getFullYear();
+  let a=price;
+  for(let y=fy;y<=ty;y++) a*=1+(ABS_CPI[y]??3.5)/100;
+  return a;
+}
+function cumulInfl(fromDate){
+  const fy=fromDate.getFullYear(),ty=new Date().getFullYear();
+  let c=1;
+  for(let y=fy;y<=ty;y++) c*=1+(ABS_CPI[y]??3.5)/100;
+  return(c-1)*100;
+}
+ 
+/* ═══════════════════════════════════════════
+   INTEREST / FY BREAKDOWN
+═══════════════════════════════════════════ */
+function getFYBreakdown(loan,rate,term,purchDate){
+  if(!loan||!rate)return[];
+  const r=rate/100/12,n=term*12;
+  const mp=loan*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  let bal=loan;
+  let d=new Date(purchDate);
+  const today=new Date();
+  const fyMap={};
+  while(d<=today&&bal>0){
+    const ic=bal*r,pp=mp-ic;
+    const yr=d.getMonth()>=6?d.getFullYear():d.getFullYear()-1;
+    const fy=`FY${yr}–${String(yr+1).slice(2)}`;
+    fyMap[fy]=(fyMap[fy]||0)+ic;
+    bal=Math.max(0,bal-pp);
+    d.setMonth(d.getMonth()+1);
+  }
+  return Object.entries(fyMap).map(([fy,est])=>({fy,est,actual:null}));
+}
+function getTotalInterest(){return fyData.reduce((s,r)=>s+(r.actual!==null?r.actual:r.est),0);}
+function renderFY(breakdown){
+  const existing={};
+  fyData.forEach(d=>{existing[d.fy]=d.actual;});
+  fyData=breakdown.map(d=>({...d,actual:existing[d.fy]??null}));
+  const tbody=g('fyBody');tbody.innerHTML='';
+  fyData.forEach((row,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="color:var(--tx)">${row.fy}</td><td style="color:var(--tx3)">${fmt(row.est)}</td><td><input type="number" placeholder="leave blank = estimate" value="${row.actual!==null?row.actual:''}" oninput="fyUp(${i},this.value)"></td>`;
+    tbody.appendChild(tr);
+  });
+  fyTotUp();
+}
+function fyUp(i,v){fyData[i].actual=v===''?null:parseFloat(v);fyTotUp();}
+function fyTotUp(){g('fyTot').textContent=fmt(getTotalInterest());}
+ 
+/* ═══════════════════════════════════════════
+   CAPEX
+═══════════════════════════════════════════ */
+function getCx(){
+  let t=0;
+  document.querySelectorAll('#cxBody tr').forEach(r=>{
+    const inp=r.querySelector('input[type=number]');
+    if(inp)t+=parseFloat(inp.value)||0;
+  });
+  return t;
+}
+function updateCx(){g('cxTot').textContent=fmt(getCx());}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#cxBody'))updateCx();});
+function addCx(){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input type="text" placeholder="Description"></td><td><input type="date" value="${new Date().toISOString().split('T')[0]}" style="width:120px"></td><td><input type="number" value="0" min="0" oninput="updateCx()" style="width:95px"></td><td><select><option>Maintenance</option><option>Improvement</option><option>Emergency</option><option>Compliance</option></select></td><td><button class="btndel" onclick="delCx(this)">×</button></td>`;
+  g('cxBody').appendChild(tr);
+}
+function delCx(btn){btn.closest('tr').remove();updateCx();}
+ 
+/* ═══════════════════════════════════════════
+   MAIN CALCULATE
+═══════════════════════════════════════════ */
+function doCalc(){
+  const pp=gv('purchasePrice'),pdStr=g('purchaseDate').value;
+  const loan=gv('loanAmount'),term=gv('loanTerm'),rate=gv('interestRate');
+  const cv=gv('currentValue'),rl=gv('remainingLoan');
+  const fhb=g('fhbCheck').checked;
+  const wr=gv('weeklyRent'),vac=gv('vacancyRate')/100,mgmt=gv('mgmtFee')/100,rates=gv('councilRates');
+ 
+  const pd=new Date(pdStr),today=new Date();
+  const yh=(today-pd)/(365.25*24*3600*1000),mh=Math.floor(yh*12);
+ 
+  const duty=Math.round(calcDuty(pp,fhb));
+  const legal=2000;
+ 
+  const fyBreak=getFYBreakdown(loan,rate,term,pd);
+  renderFY(fyBreak);
+  const interest=getTotalInterest();
+  const capex=getCx();
+ 
+  const tco=pp+duty+legal+interest+capex;
+  const equity=cv-rl;
+  const realGain=cv-tco;
+  const deposit=pp-loan+duty+legal;
+ 
+  const grossAnn=wr*52*(1-vac);
+  const netAnn=grossAnn*(1-mgmt)-rates;
+  const totalRent=netAnn*yh;
+  const grossYield=cv>0?(grossAnn/cv)*100:0;
+ 
+  const infA=inflAdj(pp,pd);
+  const cumI=cumulInfl(pd);
+ 
+  const priceApp=pp>0?((cv-pp)/pp)*100:0;
+  const priceCAGR=yh>0?(Math.pow(cv/pp,1/yh)-1)*100:0;
+  const realCAGR=yh>0&&cv>0&&tco>0?(Math.pow(cv/tco,1/yh)-1)*100:0;
+  const levCAGR=yh>0&&deposit>0&&equity>0?(Math.pow(equity/deposit,1/yh)-1)*100:0;
+  const totalInc=cv-pp+totalRent-duty-legal-interest-capex;
+  const totCAGR=yh>0&&deposit>0&&(deposit+totalInc)>0?(Math.pow((deposit+totalInc)/deposit,1/yh)-1)*100:0;
+ 
+  // KPIs
+  g('k-equity').textContent=fmt(equity);
+  const ge=g('k-gain');ge.textContent=fmt(realGain);ge.className='kv '+(realGain>=0?'pos':'neg');
+  g('k-tco').textContent=fmt(tco);
+  g('k-yield').textContent=fmtU(grossYield);
+  g('inf-adj').textContent=fmt(infA);
+  g('inf-cum').textContent=fmtU(cumI);
+ 
+  // Breakdown table
+  const bT=g('bkTable');
+  bT.querySelector('tbody').innerHTML=`
+    <tr><td>Purchase Price</td><td>Contract</td><td class="cost">${fmt(pp)}</td></tr>
+    <tr><td>Stamp Duty (Vic.)</td><td>${propUse==='ppor'&&fhb?'FHB rate':'Full rate'}</td><td class="cost">${fmt(duty)}</td></tr>
+    <tr><td>Legal / Conveyancing</td><td>Est.</td><td class="cost">${fmt(legal)}</td></tr>
+    <tr><td>Interest Paid to Date</td><td>${mh} months${fyData.some(r=>r.actual!==null)?' (actuals)':' (est.)'}</td><td class="cost">${fmt(interest)}</td></tr>
+    <tr><td>Capital Works</td><td>${document.querySelectorAll('#cxBody tr').length} item(s)</td><td class="cost">${fmt(capex)}</td></tr>`;
+  bT.querySelector('tfoot').innerHTML=`<tr class="tot"><td colspan="2">Total Cost of Ownership</td><td>${fmt(tco)}</td></tr>`;
+ 
+  // Stacked bar
+  const segs=[{l:'Purchase',v:pp,c:'#4A6274'},{l:'Interest',v:interest,c:'#C8A96E'},{l:'Stamp',v:duty,c:'#C86854'},{l:'CapEx',v:capex,c:'#5A9E72'},{l:'Legal',v:legal,c:'#7A6E8E'}].filter(s=>s.v>0);
+  const bTot=segs.reduce((a,s)=>a+s.v,0);
+  g('barTrack').innerHTML=segs.map(s=>{const w=(s.v/bTot*100).toFixed(1);return`<div class="bseg" style="width:${w}%;background:${s.c}" title="${s.l}: ${fmt(s.v)}">${parseFloat(w)>9?s.l:''}</div>`;}).join('');
+  g('barLeg').innerHTML=segs.map(s=>`<div class="li"><div class="ld" style="background:${s.c}"></div>${s.l}: <strong style="color:var(--tx)">${fmt(s.v)}</strong></div>`).join('');
+ 
+  // Inflation chart
+  const fy0=pd.getFullYear(),ty=today.getFullYear();
+  const cpiY=[];for(let y=fy0;y<=ty;y++)cpiY.push({y,r:ABS_CPI[y]??3.5});
+  const maxR=Math.max(...cpiY.map(y=>y.r));
+  g('infBars').innerHTML=cpiY.map(y=>{const h=Math.max(7,(y.r/(maxR+2))*88);const c=y.r>5?'#C86854':y.r>3?'#C8A96E':'#5A9E72';return`<div class="ibc"><div class="ibp">${y.r.toFixed(1)}%</div><div class="ib" style="height:${h}px;background:${c};opacity:.85"></div><div class="ibl">${y.y}</div></div>`;}).join('');
+ 
+  // Stamp note
+  let sn=`<strong>Stamp Duty:</strong> Vic. transfer duty 2024–25. `;
+  if(propUse==='ppor'&&fhb){if(pp<=600000)sn+='Fully waived (FHB PPOR ≤$600k).';else if(pp<=750000)sn+='FHB sliding scale ($600k–$750k).';else sn+='No FHB concession >$750k.';}
+  else sn+='Full rate applied. Confirm with conveyancer.';
+  g('stampNote').innerHTML=sn;
+ 
+  // Returns grid
+  g('retGrid').innerHTML=`
+    <div class="rc"><div class="rl">Price Appreciation</div><div class="rv ${priceCAGR>=0?'pos':'neg'}">${fmtR(priceCAGR)}/yr</div><div class="rd">Total ${fmtR(priceApp,0)} over ${yh.toFixed(1)} yrs. What agents quote — ignores all costs and financing.</div></div>
+    <div class="rc"><div class="rl">Real Return on Total Cost</div><div class="rv ${realCAGR>=0?'pos':'neg'}">${fmtR(realCAGR)}/yr</div><div class="rd">Most honest metric. Value vs every dollar spent. Negative = another asset class likely outperformed.</div></div>
+    <div class="rc"><div class="rl">Leveraged Cash-on-Cash</div><div class="rv neu">${fmtR(levCAGR)}/yr</div><div class="rd">Equity vs deposit (${fmt(deposit)}). This is the "inflated" metric — leverage amplifies both gains and losses.</div></div>
+    <div class="rc"><div class="rl">Total Return (incl. Rent)</div><div class="rv ${totCAGR>=0?'pos':'neg'}">${fmtR(totCAGR)}/yr</div><div class="rd">Cash-on-cash including ${fmt(totalRent)} net rent received. Most complete investment view.</div></div>
+    <div class="rc"><div class="rl">Inflation-Adjusted Gain</div><div class="rv ${cv-infA>=0?'pos':'neg'}">${fmt(cv-infA)}</div><div class="rd">Value vs purchase price in today's $. Small = only kept pace with inflation, no real wealth gain.</div></div>
+    <div class="rc"><div class="rl">Net Cash Position</div><div class="rv ${equity+totalRent-deposit>=0?'pos':'neg'}">${fmt(equity+totalRent-deposit)}</div><div class="rd">Equity + all rent received − original cash outlay. Has the property returned more than you put in?</div></div>
+  `;
+ 
+  // Equity chart
+  const startEq=pp-loan,annCG=yh>0?(cv-pp)/yh:0,annLP=yh>0?(loan-rl)/yh:0;
+  const eqYrs=[];for(let y=0;y<=Math.ceil(yh);y++)eqYrs.push({l:pd.getFullYear()+y,eq:startEq+(annCG+annLP)*y});
+  const maxEq=Math.max(...eqYrs.map(e=>e.eq));
+  g('eqBars').innerHTML=eqYrs.map(e=>{const h=Math.max(3,(e.eq/maxEq)*100);return`<div class="eqc"><div class="eqb" style="height:${h}px"></div><div class="eql">'${String(e.l).slice(2)}</div></div>`;}).join('');
+ 
+  // Rental tab
+  g('r-gross').textContent=fmt(grossAnn);g('r-net').textContent=fmt(netAnn);g('r-total').textContent=fmt(totalRent);
+  g('rTable').querySelector('tbody').innerHTML=`
+    <tr><td>Gross weekly rent</td><td>${fmt(wr)} × 52</td><td class="income">${fmt(wr*52)}</td></tr>
+    <tr><td>Vacancy</td><td>${(vac*100).toFixed(1)}%</td><td class="cost">−${fmt(wr*52*vac)}</td></tr>
+    <tr><td>Management fee</td><td>${(mgmt*100).toFixed(1)}%</td><td class="cost">−${fmt(grossAnn*mgmt)}</td></tr>
+    <tr><td>Council + water</td><td>Annual</td><td class="cost">−${fmt(rates)}</td></tr>
+    <tr class="tot"><td colspan="2">Net Annual</td><td class="income">${fmt(netAnn)}</td></tr>`;
+ 
+  updateCx();
+  runFuture();
+}
+ 
+/* ═══════════════════════════════════════════
+   FUTURE ANALYSIS — SCENARIO ENGINE
+═══════════════════════════════════════════ */
+function getSv(){const v={};Object.keys(SL).forEach(k=>{const el=g('sl-'+k);if(el)v[k]=parseFloat(el.value);});return v;}
+ 
+function project(sc,hz){
+  const pp=gv('purchasePrice'),cv=gv('currentValue'),rl=gv('remainingLoan');
+  const loan=gv('loanAmount'),lterm=gv('loanTerm');
+  const wr=gv('weeklyRent'),mgmt=gv('mgmtFee')/100,rates=gv('councilRates');
+  const pd=new Date(g('purchaseDate').value),today=new Date();
+  const mhPaid=Math.floor((today-pd)/(365.25*24*3600/1000*1000/1000))*12;
+ 
+  const monthsAlreadyPaid=Math.floor((today-pd)/(365.25*24*3600*1000)*12);
+  const totalMonths=lterm*12;
+  const fr=sc.rate/100/12;
+  let bal=rl,weekRent=wr;
+  const data=[{yr:0,val:cv,equity:cv-rl,cumRent:0,cumCost:0,cf:0,balance:rl}];
+  let cumRent=0,cumCost=0;
+ 
+  for(let y=1;y<=hz;y++){
+    const propVal=data[y-1].val*(1+sc.growth/100);
+    weekRent*=1+sc.rentg/100;
+    const grossRent=weekRent*52*(1-sc.vac/100);
+    const netRent=grossRent*(1-mgmt)-rates;
+    const maint=propVal*(sc.maint/100);
+    let annInt=0;
+    const mRem=Math.max(0,totalMonths-monthsAlreadyPaid-(y-1)*12);
+    if(bal>0&&mRem>0){
+      const mp=bal*(fr*Math.pow(1+fr,mRem))/(Math.pow(1+fr,mRem)-1);
+      for(let m=0;m<12&&m<mRem;m++){const ic=bal*fr;annInt+=ic;bal=Math.max(0,bal-(mp-ic));}
+    }
+    const annCost=annInt+maint+rates;
+    cumRent+=netRent;cumCost+=annCost;
+    data.push({yr:y,val:propVal,equity:Math.max(0,propVal-bal),cumRent,cumCost,cf:netRent-annCost,balance:bal,annInt,netRent,maint});
+  }
+ 
+  const last=data[data.length-1];
+  const saleP=last.val*(1-sc.comm/100)-2000;
+  const pp2=gv('purchasePrice');
+  const costBase=pp2+Math.round(fullVicDuty(pp2))+2000+getCx();
+  const capGain=Math.max(0,saleP-costBase);
+  const cgt=capGain*(1-sc.cgt/100)*(sc.tax/100);
+  const netGain=saleP+cumRent-(cv-rl)-cumCost-cgt;
+  const cagr=hz>0&&last.equity>0&&(cv-rl)>0?(Math.pow(last.equity/(cv-rl),1/hz)-1)*100:0;
+  return{data,last,cumRent,cumCost,netGain,cgt,saleP,cagr};
+}
+ 
+function runFuture(){
+  const sv=getSv();
+  const scObj=Object.assign({},SCENARIOS[currentSc],sv);
+  const r=project(scObj,fcHz);
+  const {data,last,cumRent,cumCost,netGain,cagr}=r;
+  const cv=gv('currentValue'),rl=gv('remainingLoan');
+ 
+  // Outcomes
+  g('fc-val').textContent=fmt(last.val);
+  g('fc-val').className='fkv '+(last.val>=cv?'pos':'neg');
+  g('fc-val-s').textContent='From '+fmt(cv)+' today';
+  g('fc-eq').textContent=fmt(last.equity);
+  g('fc-eq').className='fkv '+(last.equity>=cv-rl?'pos':'neg');
+  g('fc-eq-s').textContent='From '+fmt(cv-rl)+' today';
+  g('fc-rent').textContent=fmt(cumRent);
+  g('fc-rent-s').textContent='Net over '+fcHz+' yrs';
+  const fgEl=g('fc-gain');fgEl.textContent=fmt(netGain);fgEl.className='fkv '+(netGain>=0?'pos':'neg');
+  const fcEl=g('fc-cagr');fcEl.textContent=fmtR(cagr);fcEl.className='fkv '+(cagr>=0?'pos':'neg');
+ 
+  drawValChart(data,sv);
+  drawCfChart(data);
+  drawScTable(sv);
+}
+ 
+function drawValChart(data,sv){
+  const W=820,H=240,pL=68,pR=18,pT=10,pB=32;
+  const cW=W-pL-pR,cH=H-pT-pB;
+  const bull=project(Object.assign({},SCENARIOS.bull,{rate:sv.rate}),fcHz).data;
+  const bear=project(Object.assign({},SCENARIOS.bear,{rate:sv.rate}),fcHz).data;
+  const cv=gv('currentValue'),rl=gv('remainingLoan');
+  const costLine=data.map(d=>cv-rl+d.cumCost);
+  const allV=[...data.map(d=>d.val),...bull.map(d=>d.val),...bear.map(d=>d.val),...costLine,...data.map(d=>d.equity)];
+  const minV=Math.min(...allV)*0.93,maxV=Math.max(...allV)*1.04;
+  const xP=yr=>pL+(yr/fcHz)*cW;
+  const yP=v=>pT+cH-((v-minV)/(maxV-minV))*cH;
+  const pd2=d=>d.map((pt,i)=>(i===0?'M':'L')+xP(pt.yr).toFixed(1)+','+yP(pt.val).toFixed(1)).join(' ');
+  const band=bull.map(d=>`${xP(d.yr).toFixed(1)},${yP(d.val).toFixed(1)}`).join(' ')+' '+[...bear].reverse().map(d=>`${xP(d.yr).toFixed(1)},${yP(d.val).toFixed(1)}`).join(' ');
+  let gl='',xl='';
+  for(let i=0;i<=5;i++){const v=minV+(maxV-minV)*i/5;const y=yP(v);const lbl=v>=1e6?(v/1e6).toFixed(1)+'M':(v/1e3).toFixed(0)+'k';gl+=`<line x1="${pL}" x2="${W-pR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="gridl"/>`;gl+=`<text x="${pL-5}" y="${(y+3).toFixed(1)}" text-anchor="end" class="axlbl">$${lbl}</text>`;}
+  const step=fcHz<=10?1:fcHz<=15?2:5;
+  for(let y=0;y<=fcHz;y+=step){const x=xP(y);xl+=`<text x="${x.toFixed(1)}" y="${(H-4).toFixed(1)}" text-anchor="middle" class="axlbl">${new Date().getFullYear()+y}</text>`;}
+  const lpt=data[data.length-1];
+  g('valChart').innerHTML=`${gl}${xl}
+    <polygon points="${band}" fill="rgba(200,169,110,0.07)"/>
+    <path d="${pd2(bull)}" fill="none" stroke="var(--grn)" stroke-width="1" stroke-dasharray="5 3" opacity=".45"/>
+    <path d="${pd2(bear)}" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="5 3" opacity=".45"/>
+    <path d="${data.map((d,i)=>(i===0?'M':'L')+xP(d.yr).toFixed(1)+','+yP(costLine[i]).toFixed(1)).join(' ')}" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="3 2" opacity=".65"/>
+    <path d="${pd2(data)}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+    <path d="${data.map(d=>(d===data[0]?'M':'L')+xP(d.yr).toFixed(1)+','+yP(d.equity).toFixed(1)).join(' ')}" fill="none" stroke="var(--grn)" stroke-width="1.5"/>
+    <circle cx="${xP(fcHz).toFixed(1)}" cy="${yP(lpt.val).toFixed(1)}" r="5" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>
+    <circle cx="${xP(fcHz).toFixed(1)}" cy="${yP(lpt.equity).toFixed(1)}" r="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2"/>`;
+  g('chartLegend').innerHTML=`
+    <div style="display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3)"><div style="width:18px;height:3px;background:var(--gold);border-radius:1px"></div>Value</div>
+    <div style="display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3)"><div style="width:18px;height:2px;background:var(--grn);border-radius:1px"></div>Equity</div>
+    <div style="display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3)"><div style="width:18px;height:2px;background:var(--red);border-radius:1px;opacity:.65"></div>Cum. Costs</div>`;
+}
+ 
+function drawCfChart(data){
+  const pts=data.slice(1);if(!pts.length)return;
+  const maxAbs=Math.max(1,...pts.map(d=>Math.abs(d.cf)));
+  const mH=58;
+  g('cfBars').innerHTML=pts.map(d=>{
+    const yr=new Date().getFullYear()+d.yr;
+    const isP=d.cf>=0,h=Math.max(2,(Math.abs(d.cf)/maxAbs)*mH);
+    const c=isP?'var(--grn)':'var(--red)';
+    return`<div class="cfc"><div style="height:${mH}px;display:flex;align-items:flex-end">${isP?`<div style="width:100%;height:${h}px;background:${c};border-radius:3px 3px 0 0;opacity:.8"></div>`:''}</div><div style="height:1px;background:var(--bd2);width:100%"></div><div style="height:${mH}px;display:flex;align-items:flex-start">${!isP?`<div style="width:100%;height:${h}px;background:${c};border-radius:0 0 3px 3px;opacity:.8"></div>`:''}</div><div class="cfl">${String(yr).slice(2)}</div></div>`;
+  }).join('');
+}
+ 
+function drawScTable(sv){
+  const rows=['bull','base','bear','stress'].map(key=>{
+    const sc=Object.assign({},SCENARIOS[key]);
+    const r=project(sc,fcHz);
+    const cagr=fcHz>0&&r.last.equity>0&&(gv('currentValue')-gv('remainingLoan'))>0?(Math.pow(r.last.equity/(gv('currentValue')-gv('remainingLoan')),1/fcHz)-1)*100:0;
+    const hi=key===currentSc?'class="hi"':'';
+    return`<tr ${hi}><td><span class="${sc.cls||''}" style="font-weight:600">${sc.label}</span></td><td class="${sc.cls||''}">${sc.growth>=0?'+':''}${sc.growth}%</td><td>${sc.rate}%</td><td>${sc.inf}%</td><td class="${sc.cls||''}">${fmt(r.last.val)}</td><td>${fmt(r.last.equity)}</td><td class="income">${fmt(r.cumRent)}</td><td class="${r.netGain>=0?'income':'cost'}">${fmt(r.netGain)}</td><td class="${cagr>=0?'income':'cost'}">${cagr>=0?'+':''}${cagr.toFixed(1)}%</td></tr>`;
+  }).join('');
+  g('scTbody').innerHTML=rows;
+}
+ 
+/* ── Slider system ── */
+function slChange(k,v,rerun=true){
+  const cfg=SL[k];if(!cfg)return;
+  const val=parseFloat(v);
+  const sv=g('sv-'+k),sf=g('sf-'+k),st=g('st-'+k);
+  const pct=((val-cfg.min)/(cfg.max-cfg.min)*100);
+  const col=cfg.c(val);
+  if(sv){sv.textContent=cfg.f(val);sv.style.color=col;}
+  if(sf){sf.style.width=pct+'%';sf.style.background=col;}
+  if(st){st.style.left=pct+'%';st.style.background=col;}
+  if(rerun){currentSc='custom';document.querySelectorAll('.sp').forEach(b=>b.classList.remove('on'));const cb=document.querySelector('.sp.custom');if(cb)cb.classList.add('on');g('sc-name').textContent='Custom';runFuture();}
+}
+function initSliders(){Object.keys(SL).forEach(k=>{const el=g('sl-'+k);if(el)slChange(k,el.value,false);});}
+ 
+function loadSc(name,btn){
+  currentSc=name;
+  document.querySelectorAll('.sp').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const sc=SCENARIOS[name];
+  g('sc-name').textContent=sc.label;
+  Object.keys(SL).forEach(k=>{if(sc[k]!==undefined){const el=g('sl-'+k);if(el){el.value=sc[k];slChange(k,sc[k],false);}}});
+  runFuture();
+}
+function setHz(n,btn){
+  fcHz=n;
+  document.querySelectorAll('.hzb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  runFuture();
+}
+ 
+/* ── Property reference cards ── */
+function buildRefCards(){
+  g('refGrid').innerHTML=REF_DATA.map((r,i)=>`
+    <div class="refcard" onclick="pickRef(${i},this)" title="${r.desc}">
+      <div class="rtitle">${r.name}</div>
+      <div class="rstat">10-yr avg growth: <span class="rval">+${r.growth}%</span></div>
+      <div class="rstat">${r.state} · ${r.type}</div>
+      <div class="rstat" style="font-size:9px;margin-top:4px;color:var(--tx3)">${r.desc}</div>
+    </div>`).join('');
+}
+function pickRef(i,el){
+  document.querySelectorAll('.refcard').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  const ref=REF_DATA[i];
+  g('sl-growth').value=ref.growth;
+  slChange('growth',ref.growth,false);
+  currentSc='custom';
+  document.querySelectorAll('.sp').forEach(b=>b.classList.remove('on'));
+  const cb=document.querySelector('.sp.custom');if(cb)cb.classList.add('on');
+  g('sc-name').textContent='Custom ('+ref.name+')';
+  runFuture();
+}
+ 
+/* ═══════════════════════════════════════════
+   AMORTISATION SCHEDULE
+═══════════════════════════════════════════ */
+function buildAmortTable(){
+  const loan=gv('loanAmount'),rate=gv('interestRate'),term=gv('loanTerm');
+  const pd=new Date(g('purchaseDate').value);
+  if(!loan||!rate||!term)return;
+  const r=rate/100/12,n=term*12;
+  const mp=loan*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  let bal=loan,cumInt=0;
+  const rows=[];
+  for(let m=1;m<=n;m++){
+    const ic=bal*r,pp=mp-ic;
+    cumInt+=ic;bal=Math.max(0,bal-pp);
+    const dt=new Date(pd);dt.setMonth(dt.getMonth()+m-1);
+    const cls=m%60===0?'yr5':m%120===0?'yr10':'';
+    rows.push({m,dt,mp,pp,ic,cumInt,bal,cls});
+    if(bal<=0)break;
+  }
+  g('am-monthly').textContent=fmt(mp);
+  g('am-totint').textContent=fmt(cumInt);
+  g('am-totpay').textContent=fmt(mp*n);
+  g('am-ratio').textContent=(cumInt/loan*100).toFixed(0)+'%';
+  g('amBody').innerHTML=rows.map(r=>`<tr class="${r.cls}"><td>${r.m}</td><td>${r.dt.toLocaleDateString('en-AU',{month:'short',year:'2-digit'})}</td><td>${fmt(r.mp)}</td><td class="income">${fmt(r.pp)}</td><td class="cost">${fmt(r.ic)}</td><td>${fmt(r.cumInt)}</td><td>${fmt(r.bal)}</td></tr>`).join('');
+}
+ 
+/* ═══════════════════════════════════════════
+   NPV / DCF
+═══════════════════════════════════════════ */
+function runNpv(){
+  const discR=gv('npvRate')/100,inf=gv('npvInf')/100,hz=Math.max(1,gv('npvHz'));
+  const cv=gv('currentValue'),rl=gv('remainingLoan'),loan=gv('loanAmount'),lterm=gv('loanTerm');
+  const wr=gv('weeklyRent'),mgmt=gv('mgmtFee')/100,rates=gv('councilRates');
+  const sv=getSv();
+  const sc=Object.assign({},SCENARIOS[currentSc],sv);
+ 
+  const pd=new Date(g('purchaseDate').value),today=new Date();
+  const mPaid=Math.floor((today-pd)/(365.25*24*3600*1000)*12);
+  const totalM=lterm*12,fr=sc.rate/100/12;
+  let bal=rl,weekRent=wr;
+ 
+  let pvRent=0,pvCosts=0,totRent=0,totInt=0,totMaint=0,totCf=0,totPv=0;
+  const rows=[];
+ 
+  for(let y=1;y<=hz;y++){
+    const pv=1/Math.pow(1+discR,y);
+    const propVal=cv*Math.pow(1+sc.growth/100,y);
+    weekRent*=1+sc.rentg/100;
+    const grossRent=weekRent*52*(1-sc.vac/100);
+    const netRent=grossRent*(1-mgmt)-rates;
+    const maint=propVal*(sc.maint/100);
+    let annInt=0;
+    const mRem=Math.max(0,totalM-mPaid-(y-1)*12);
+    if(bal>0&&mRem>0){const mp2=bal*(fr*Math.pow(1+fr,mRem))/(Math.pow(1+fr,mRem)-1);for(let m=0;m<12&&m<mRem;m++){const ic=bal*fr;annInt+=ic;bal=Math.max(0,bal-(mp2-ic));}}
+    const cf=netRent-annInt-maint;
+    const pvCf=cf*pv;
+    pvRent+=netRent*pv;pvCosts+=(annInt+maint)*pv;
+    totRent+=netRent;totInt+=annInt;totMaint+=maint;totCf+=cf;totPv+=pvCf;
+    rows.push({y,grossRent,netRent,annInt,maint,cf,pv,pvCf,propVal});
+  }
+ 
+  // Sale at end of horizon
+  const finalVal=cv*Math.pow(1+sc.growth/100,hz);
+  const saleP=finalVal*(1-sc.comm/100)-2000;
+  const pvSale=saleP/Math.pow(1+discR,hz);
+ 
+  // NPV = PV(rent) + PV(sale) - PV(costs) - initial equity
+  const initEq=cv-rl;
+  const npv=pvRent+pvSale-pvCosts-initEq;
+ 
+  // Real return
+  const nomCAGR=hz>0&&finalVal>cv?(Math.pow(finalVal/cv,1/hz)-1)*100:0;
+  const realRet=((1+nomCAGR/100)/(1+inf)-1)*100;
+ 
+  // IRR approximation (bisection)
+  function npvAt(r){
+    let v=0,b2=rl,wR=wr;
+    for(let y=1;y<=hz;y++){
+      const pv2=1/Math.pow(1+r,y);
+      wR*=1+sc.rentg/100;
+      const gR=wR*52*(1-sc.vac/100);
+      const nR=gR*(1-mgmt)-rates;
+      const mv=cv*Math.pow(1+sc.growth/100,y);
+      const ma=mv*(sc.maint/100);
+      let ai=0;const mr=Math.max(0,totalM-mPaid-(y-1)*12);
+      if(b2>0&&mr>0){const mp3=b2*(fr*Math.pow(1+fr,mr))/(Math.pow(1+fr,mr)-1);for(let m=0;m<12&&m<mr;m++){const ic=b2*fr;ai+=ic;b2=Math.max(0,b2-(mp3-ic));}}
+      v+=(nR-ai-ma)*pv2;
+    }
+    const sp=cv*Math.pow(1+sc.growth/100,hz)*(1-sc.comm/100)-2000;
+    v+=sp/Math.pow(1+r,hz);
+    return v-initEq;
+  }
+  let lo=0,hi=2,irr=0;
+  for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(npvAt(mid)>0)lo=mid;else hi=mid;}
+  irr=(lo+hi)/2*100;
+ 
+  g('npv-val').textContent=fmt(npv);g('npv-val').className='nvv '+(npv>=0?'pos':'neg');
+  g('npv-rent').textContent=fmt(pvRent);g('npv-rent').className='nvv pos';
+  g('npv-sale').textContent=fmt(pvSale);
+  g('npv-costs').textContent=fmt(pvCosts);g('npv-costs').className='nvv neg';
+  g('npv-real').textContent=fmtR(realRet);g('npv-real').className='nvv '+(realRet>=0?'pos':'neg');
+  g('npv-irr').textContent=fmtR(irr,1);g('npv-irr').className='nvv '+(irr>=discR*100?'pos':'neg');
+ 
+  g('dcfBody').innerHTML=rows.map(r=>`<tr><td>${r.y}</td><td class="income">${fmt(r.grossRent)}</td><td class="income">${fmt(r.netRent)}</td><td class="cost">${fmt(r.annInt)}</td><td class="cost">${fmt(r.maint)}</td><td class="${r.cf>=0?'income':'cost'}">${fmt(r.cf)}</td><td style="color:var(--tx3)">${r.pv.toFixed(4)}</td><td class="${r.pvCf>=0?'income':'cost'}">${fmt(r.pvCf)}</td><td>${fmt(r.propVal)}</td></tr>`).join('');
+  g('dcf-totr').textContent=fmt(totRent);
+  g('dcf-toti').textContent=fmt(totInt);
+  g('dcf-totm').textContent=fmt(totMaint);
+  g('dcf-totcf').textContent=fmt(totCf);
+  g('dcf-totpv').textContent=fmt(totPv);
+}
+ 
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+buildRefCards();
+initSliders();
+// load bull scenario first (matching the active pill)
+loadSc('bull',document.querySelector('.sp.bull'));
+doCalc();
+updateCx();
+</script>
+</body>
+</html>
